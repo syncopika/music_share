@@ -19,6 +19,23 @@
       margin-top: 10px;
     }
     
+    .tile-container {
+      /*
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      */
+      
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 22px;
+    }
+    
+    .tile {
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+    
     figure {
       margin: 0;
       border-top: 1px solid #ccc;
@@ -43,7 +60,7 @@
   
   <!-- icons from iconoir.com -->
   <button id='listFormat' title='list format' aria-label='show in list format'> <?xml version="1.0" encoding="UTF-8"?><svg width="24px" height="24px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" color="#000000"><path d="M8 6L20 6" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 6.01L4.01 5.99889" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 12.01L4.01 11.9989" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 18.01L4.01 17.9989" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M8 12L20 12" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M8 18L20 18" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-  <button id='tileFormat' title='tile format' aria-label='show in tile format'> <?xml version="1.0" encoding="UTF-8"?><svg width="24px" height="24px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" color="#000000"><path d="M21 3.6V20.4C21 20.7314 20.7314 21 20.4 21H3.6C3.26863 21 3 20.7314 3 20.4V3.6C3 3.26863 3.26863 3 3.6 3H20.4C20.7314 3 21 3.26863 21 3.6Z" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg> </button>
+  <button id='tileFormat' title='tile format' aria-label='show in tile format'> <?xml version="1.0" encoding="UTF-8"?><svg width="24px" height="24px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" color="#000000"><path d="M14 20.4V14.6C14 14.2686 14.2686 14 14.6 14H20.4C20.7314 14 21 14.2686 21 14.6V20.4C21 20.7314 20.7314 21 20.4 21H14.6C14.2686 21 14 20.7314 14 20.4Z" stroke="#000000" stroke-width="1.5"></path><path d="M3 20.4V14.6C3 14.2686 3.26863 14 3.6 14H9.4C9.73137 14 10 14.2686 10 14.6V20.4C10 20.7314 9.73137 21 9.4 21H3.6C3.26863 21 3 20.7314 3 20.4Z" stroke="#000000" stroke-width="1.5"></path><path d="M14 9.4V3.6C14 3.26863 14.2686 3 14.6 3H20.4C20.7314 3 21 3.26863 21 3.6V9.4C21 9.73137 20.7314 10 20.4 10H14.6C14.2686 10 14 9.73137 14 9.4Z" stroke="#000000" stroke-width="1.5"></path><path d="M3 9.4V3.6C3 3.26863 3.26863 3 3.6 3H9.4C9.73137 3 10 3.26863 10 3.6V9.4C10 9.73137 9.73137 10 9.4 10H3.6C3.26863 10 3 9.73137 3 9.4Z" stroke="#000000" stroke-width="1.5"></path></svg> </button>
   
   <div id='content'>
     <!-- music tracks go here -->      
@@ -92,16 +109,6 @@ function turnOtherTracksOff(thisTrackName){
 
 // create li element containing track info + audio
 function makeTrackElement(trackInfo, isListElement=true){
-  /*
-  <li>
-    <figure>
-      <img src="https://drive.google.com/thumbnail?id=1nTbdEfsQrOBHvY4z6_OMabZ0z9rX5xG1" />
-      <figcaption> ninkoro dance orchestral arrangement </figcaption>
-      <audio controls src="music/062525ninkoroEDarr.ogg"></audio>
-      <p class="tags">tags</p>
-    </figure>
-  </li>
-  */
   const li = isListElement ? document.createElement('li') : document.createElement('div');
   const img = document.createElement('img');
   img.src = trackInfo.image;
@@ -177,9 +184,7 @@ function showTracksInTileFormat(){
   
   const tileContainer = document.createElement('div');
   tileContainer.id = 'tracks';
-  tileContainer.style.display = 'flex';
-  tileContainer.style.flexWrap = 'wrap';
-  tileContainer.style.gap = '20px';
+  tileContainer.className = 'tile-container';
   
   // can query a specific track via 'search' parameter
   const urlParams = new URL(document.location.toString()).searchParams;
@@ -188,15 +193,13 @@ function showTracksInTileFormat(){
   tracks.forEach(track => {
     if(!queryParamValue){
       const newTrack = makeTrackElement(track, false);
-      newTrack.style.border = '1px solid #ccc';
-      newTrack.style.padding = '5px';
+      newTrack.className = 'tile';
       tileContainer.appendChild(newTrack);
     }else{
       console.log(`searching for ${queryParamValue}`);
       if(track.trackname.toLowerCase().includes(queryParamValue) || track.tags.includes(queryParamValue)){
         const newTrack = makeTrackElement(track, false);
-        newTrack.style.border = '1px solid #ccc';
-        newTrack.style.padding = '5px';
+        newTrack.className = 'tile';
         tileContainer.appendChild(newTrack);
       }
     }
@@ -210,9 +213,6 @@ document.getElementById('tileFormat').addEventListener('click', () => showTracks
 let tracks = [];
 
 async function getAndListTracks(){
-  // try using this https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams
-  // see if url has a track specified and if so, just look for that one
-  // also helpful: https://stackoverflow.com/questions/9870512/how-to-obtain-the-query-string-from-the-current-url-with-javascript
   tracks = [];
 
   // fetch json containing track info for each track
